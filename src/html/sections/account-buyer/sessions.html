@@ -1,0 +1,102 @@
+<section class="section-topnull">
+	<h2 class="visually-hidden">Личный кабинет</h2>
+	<div class="container">
+		<!-- Заголовок -->
+		<div class="section-header">
+			<div class="section-header__title">Личный кабинет</div>
+		</div>
+
+		<div class="account-layout">
+			<!-- sidebar -->
+			<div class="account-layout__sidebar">@@include('./sidebars/sidebar-sessions.html')</div>
+
+			<!-- content -->
+			<div class="account-layout__content">
+				<!-- header -->
+				<div class="account__header">
+					<h2 class="account__title">Мои сессии</h2>
+					<a href="account-buyer-start.html" class="btn-menu" title="Вернуться к меню">
+						<svg class="icon icon--menu">
+							<use href="./icons/symbol/sprite.svg#menu"></use>
+						</svg>
+					</a>
+				</div>
+				<div class="account-tile">
+					<div class="account-sessions">
+						<!--session 1 -->
+						<div class="account-sessions__block session">
+							<!-- широкая колонка -->
+							<div class="session-group">
+								<!-- 1 (Тип устройства)-->
+								<div class="session-item session-item--type">
+									<div class="session-item__name">Тип устройства:</div>
+									<div class="session-item__info">Компьютер</div>
+								</div>
+								<!-- 2 (Тип устройства)-->
+								<div class="session-item session-item--browser">
+									<div class="session-item__name">Браузер:</div>
+									<div class="session-item__info">Yandex</div>
+								</div>
+								<!-- 3 (Тип устройства)-->
+								<div class="session-item session-item--system">
+									<div class="session-item__name">Операционная система:</div>
+									<div class="session-item__info">Windows 10</div>
+								</div>
+								<!-- 4 (Тип устройства)-->
+								<div class="session-item session-item--last">
+									<div class="session-item__name">Последний вход:</div>
+									<div class="session-item__info">29.08.25</div>
+								</div>
+							</div>
+							<!-- колонка с кнопкой -->
+							<div class="session-group">
+								<button type="button" data-id="" class="btn-accent session-removebtn">
+									<svg class="icon icon--account-close">
+										<use href="./icons/symbol/sprite.svg#account-close"></use>
+									</svg>
+								</button>
+							</div>
+						</div>
+
+						<!--session 2 -->
+						<div class="account-sessions__block session">
+							<!-- широкая колонка -->
+							<div class="session-group">
+								<!-- 1 (Тип устройства)-->
+								<div class="session-item session-item--type">
+									<div class="session-item__name">Тип устройства:</div>
+									<div class="session-item__info">Компьютер</div>
+								</div>
+								<!-- 2 (Тип устройства)-->
+								<div class="session-item session-item--browser">
+									<div class="session-item__name">Браузер:</div>
+									<div class="session-item__info">Yandex</div>
+								</div>
+								<!-- 3 (Тип устройства)-->
+								<div class="session-item session-item--system">
+									<div class="session-item__name">Операционная система:</div>
+									<div class="session-item__info">Windows 10</div>
+								</div>
+								<!-- 4 (Тип устройства)-->
+								<div class="session-item session-item--last">
+									<div class="session-item__name">Последний вход:</div>
+									<div class="session-item__info">29.08.25</div>
+								</div>
+							</div>
+							<!-- колонка с кнопкой -->
+							<div class="session-group">
+								<button type="button" data-id="" class="btn-accent session-removebtn">
+									<svg class="icon icon--account-close">
+										<use href="./icons/symbol/sprite.svg#account-close"></use>
+									</svg>
+								</button>
+							</div>
+						</div>
+					</div>
+
+					@@include('../../blocks/block-pagination.html')
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

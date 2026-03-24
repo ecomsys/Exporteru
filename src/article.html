@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns="http://www.w3.org/1999/xhtml">
+	@@include('html/components/head.html', { 'title': 'Статья' })
+
+	<body>
+		<div class="site-overlay" id="site-overlay"></div>
+		<div class="wrapper">
+			@@include('html/sections/header.html')
+			<main class="main article">
+				@@include('html/sections/article/banner.html')
+
+				<div class="article-layout container">
+					<div class="row gx-30">
+						<div class="col-md-8 ord-1">
+							@@include('html/sections/article/content.html')
+						</div>
+						<div class="col-md-4 ord-2">
+							@@include('html/sections/article/sidebar.html')
+						</div>
+					</div>
+				</div>
+			</main>
+			@@include('html/sections/footer.html')
+		</div>
+
+		@@include('html/components/script.html')
+	</body>
+</html>

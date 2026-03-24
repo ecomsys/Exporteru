@@ -1,0 +1,66 @@
+<header class="header">
+	<div class="container">
+		<div class="header__top">
+			<nav class="header__nav">
+				<ul>
+					<li><a href="#" class="header__link">Отзывы</a></li>
+					<li><a href="#" class="header__link">Контакты</a></li>
+					<li><a href="#" class="header__link">О нас</a></li>
+					<li><a href="#" class="header__link">Помощь</a></li>
+				</ul>
+			</nav>
+			<div class="header__contacts">
+				<a class="header__phone" href="tel:+78564674666">+7 856 467-46-66</a>
+			</div>
+		</div>
+		<div class="header__medium">
+			<a href="index.html" class="header__logo">
+				<img src="../../images/logo.png" alt="Logo" />
+			</a>
+
+			<div class="header__row">
+				<div class="header__row-group">
+					<!-- Catalog button -->
+					<button id="catalog-btn" class="btn-catalog" aria-label="Каталог">
+						<span class="btn-catalog__burger">
+							<span></span>
+						</span>
+						<span class="btn-catalog__name">Каталог</span>
+					</button>
+
+					<!-- Seacrh form -->
+					<form class="search-form" id="search-form">
+						<input type="search" id="search-input" class="search-form__input" placeholder="Поиск по сайту" name="s" />
+						<button type="submit" class="search-form__button" aria-label="Поиск">
+							<svg class="icon icon--search">
+								<use href="./icons/symbol/sprite.svg#search"></use>
+							</svg>
+						</button>
+					</form>
+				</div>
+
+				<!-- Login Button  id="login-btn"-->
+				<button id="open-popup-btn" class="btn-login">
+					<svg class="icon icon--profile">
+						<use href="./icons/symbol/sprite.svg#profile"></use>
+					</svg>
+					<span>Войти</span>
+				</button>
+
+				<!-- Language switcher -->
+				<a href="#" class="lang-switcher">
+					<span class="lang-switcher__icon">
+						<svg class="icon icon--flag-russian">
+							<use href="./icons/symbol/sprite.svg#flag-russian"></use>
+						</svg>
+					</span>
+					<span class="lang-switcher__name">Русский</span>
+				</a>
+
+				
+			</div>
+		</div>
+
+		<div class="header__bottom">@@include('../blocks/block-catalog-overlay.html')</div>
+	</div>
+</header>

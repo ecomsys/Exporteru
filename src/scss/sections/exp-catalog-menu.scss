@@ -1,0 +1,382 @@
+/* ------------------------------------------------------------------------------------------------------------------------------
+CATAALOG OVERLAY (БОЛЬШОЕ МЕНЮ КАТАЛОГА)
+--------------------------------------------------------------------------------------------------------------------------------*/
+.exp-catalog {
+	opacity: 0;
+	visibility: hidden;
+
+	position: absolute;
+	left: 0;
+	right: 0;
+	width: 100%;
+	top: 115px;
+
+	z-index: 10000;
+
+	&:before {
+		position: absolute;
+		content: "";
+		height: 100%;
+		top: 0;
+		left: -100vw;
+		bottom: 0;
+		width: 100vw;
+		background-color: var(--accent);
+	}
+
+	&:after {
+		position: absolute;
+		content: "";
+		height: 100%;
+		top: 0;
+		right: -100vw;
+		bottom: 0;
+		width: 100vw;
+		background-color: var(--accent);
+	}
+
+	transition: all 0.3s ease-in-out;
+
+	&.active {
+		opacity: 1;
+		visibility: visible;
+		background-color: var(--accent);
+	}
+
+	@include lg {
+		top: rem(105);
+		padding-top: rem(22);
+	}
+
+	@include sm {
+		top: rem(80);
+		padding-top: rem(10);
+	}
+
+	// Само меню
+	&__menu {
+		display: flex;
+		position: relative;
+		width: 100%;
+		height: 100%;
+		max-width: var(--site-width);
+		margin: 10px auto 0;
+
+		@include lg {
+			display: block;
+		}
+		@include sm {
+			margin: 0 auto;
+		}
+	}
+
+	// Левая часть навигация по категориям
+	&__sidebar {
+		@include lg {
+			width: 100%;
+		}
+	}
+
+	&__catwrapper {
+		position: relative;
+		flex-shrink: 0;
+		width: rem(425);
+		padding: 15px 0;
+
+		@include lg {
+			padding-block-start: rem(15);
+			width: 100%;
+		}
+
+		@include sm {
+			padding-top: 10px;
+		}
+	}
+
+	&__cat {
+		box-sizing: content-box;
+		overflow-y: auto;
+		max-height: calc(100vh - 160px);
+
+		padding-right: rem(25);
+
+		&::-webkit-scrollbar {
+			inline-size: rem(2);
+			background: rgb(255, 255, 255, 0.18);
+		}
+
+		&::-webkit-scrollbar-track {
+			background: rgb(255, 255, 255, 0.18);
+		}
+
+		&::-webkit-scrollbar-thumb {
+			border-radius: rem(10);
+			background-color: var(--white);
+			cursor: pointer;
+
+			@include any-hover {
+				background-color: transparent;
+			}
+		}
+
+		@include lg {
+			width: 100%;
+			max-height: calc(100vh - 220px);
+		}
+
+		&-item {
+			display: flex;
+			min-height: rem(52);
+			align-items: center;
+			justify-content: space-between;
+			padding-inline: rem(23);
+
+			overflow: hidden;
+			border-radius: rem(0);
+
+			@include lg {
+				padding-inline: 0;
+				border: 1px solid rgb(0, 0, 0, 0);
+				margin-bottom: rem(4);
+			}
+
+			@media (min-width: 992px) {
+				&.active {
+					background-color: var(--red);
+				}
+			}
+
+			@include sm {
+				margin-bottom: 0;
+				border: none;
+			}
+		}
+		&-link {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			width: 100%;
+
+			min-height: rem(47);
+			color: var(--white);
+			transition: color 0.2s ease-in-out;
+			font-weight: 500;
+			font-size: rem(16);
+			@include lg {
+				&:hover {
+					text-decoration: underline;
+				}
+			}
+
+			@include sm {
+				font-size: rem(14);
+			}
+
+			svg {
+				width: rem(23);
+				height: rem(23);
+
+				@include sm {
+					width: rem(21);
+					height: rem(21);
+				}
+			}
+		}
+		&-arrow {
+			flex-shrink: 0;
+
+			width: rem(30);
+			height: rem(30);
+			background-image: url("../../icons/right-chevron.svg");
+			background-repeat: no-repeat;
+			background-size: 75%;
+			background-position: right center;
+			cursor: pointer;
+
+			@include lg {
+				display: block;
+			}
+			@include sm {
+				width: rem(25);
+				height: rem(25);
+			}
+		}
+	}
+
+	// Правая часть
+	&__content {
+		position: relative;
+		width: 100%;
+		padding: 17px 0 90px 24px;
+		overflow-y: auto;
+		overflow-x: hidden;
+
+		&::-webkit-scrollbar {
+			inline-size: rem(0);
+			background-color: var(--scrollbar);
+		}
+	}
+
+	&__subcats {
+		position: relative;
+		height: 100%;
+		display: none;
+
+		&.active {
+			display: block;
+			animation: fade-up 0.3s ease-in-out;
+		}
+
+		@include lg {
+			position: fixed;
+			top: 11.625rem;
+			left: 100%;
+
+			display: block;
+
+			width: 100%;
+			height: 100%;
+			max-height: calc(100vh - 120px);
+			overflow-y: auto;
+
+			padding: rem(20);
+			background-color: var(--accent);
+
+			transition: all 0.3s ease-in-out;
+
+			&::-webkit-scrollbar {
+				inline-size: rem(0);
+				background: rgb(255, 255, 255, 0.18);
+			}
+
+			&.active-lg {
+				left: 0;
+			}
+
+			padding-inline: var(--container-padding-large);
+		}
+		@include sm {
+			padding-inline: var(--container-padding-small);
+			top: rem(135);
+		}
+
+		&-header {
+			display: inline-flex;
+			align-items: start;
+			gap: 10px;
+			margin-bottom: 27px;
+
+			@include lg {
+				margin-bottom: rem(20);
+			}
+
+			@include sm {				
+				margin-bottom: rem(20);
+			}
+		}
+
+		// button back
+		&-back {
+			display: none;
+		
+			align-items: center;
+			justify-content: center;
+					
+			height: 34px;
+			aspect-ratio: 1/1;
+			transition: all 0.3s ease-in-out;
+
+			flex-shrink: 0;
+
+			&:hover {
+				transform: scale(1.2) translateX(5%);
+			}
+			@include lg {
+				display: flex;
+			}
+
+			@include sm{
+				height: 26px;
+			}
+			
+			svg {
+				width: 75%;
+				aspect-ratio: 1/1;
+				stroke: #fff;
+				fill: #fff;
+			}
+		}
+
+		&-title {
+			font-weight: 600;
+			font-size: 22px;
+			color: var(--white);
+			a {
+				color: var(--white);
+				&:hover {
+					text-decoration: underline;
+				}
+			}
+
+			@include sm {
+				font-size: rem(18);
+			}
+		}
+
+		&-list {
+			column-count: 3;
+			column-gap: 35px;
+
+			@include lg {
+				column-count: 1;
+
+				display: flex;
+				flex-direction: column;
+				gap: rem(10);
+
+				padding-block-end: rem(80);
+			}
+
+			li {
+				page-break-inside: avoid;
+				break-inside: avoid;
+				padding-bottom: 17px;
+
+				@include lg {
+					padding-bottom: 0;
+				}
+				@include sm {
+					&:nth-of-type(n + 6) {
+						.exp-catalog__subcats-link {
+							font-size: rem(16);
+						}
+					}
+				}
+			}
+		}
+
+		&-link {
+			display: block;
+			width: 100%;
+			text-overflow: ellipsis;
+			font-size: rem(16);
+			font-weight: 500;
+
+			color: var(--white);
+			line-height: 160%;
+
+			@include sm {
+				font-size: rem(14);
+				font-weight: normal;
+
+				line-height: 140%;
+				margin-bottom: rem(10);
+			}
+
+			transition: all 0.2s ease-in-out;
+			&:hover {
+				text-decoration: underline;
+			}
+		}
+	}
+}

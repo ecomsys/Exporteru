@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns="http://www.w3.org/1999/xhtml">
+	@@include('html/components/head.html', { 'title': 'Карточка товара' })
+
+	<body>
+		<div class="site-overlay" id="site-overlay"></div>
+		<div class="wrapper">
+			@@include('html/sections/header.html')
+
+			<main class="main">
+				<div class="container">
+					@@include('html/blocks/block-breadcrumbs-product.html')
+				</div>				
+
+				<div class="product container">
+					<div class="product__row">
+						<div class="product__column-1">@@include('html/sections/product/gallery.html')</div>
+						<div class="product__column-2">@@include('html/sections/product/header.html')</div>
+					</div>
+					<div class="product__row">
+						<div class="product__column-1">@@include('html/sections/product/characters.html')</div>
+						<div class="product__column-2">@@include('html/sections/product/information.html')</div>
+					</div>
+					<div class="product-block-bigtitle">Отзывы</div>
+					<div class="product__row">
+						<div class="product__column-1">@@include('html/sections/product/reviews.html')</div>
+						<div class="product__column-2">@@include('html/sections/product/expirience.html')</div>
+					</div>
+				</div>
+			</main>
+			@@include('html/sections/footer.html')
+		</div>
+
+		@@include('html/components/script.html')
+	</body>
+</html>
